@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>等保合规自检工具</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 步骤1: 基本信息 -->
+        <div id="step1" class="step active">
+            <h1>等保合规自检工具</h1>
+            <p class="subtitle">快速评估您的系统等保合规情况</p>
+            
+            <div class="form-group">
+                <label>公司名称 *</label>
+                <input type="text" id="companyName" placeholder="请输入公司名称" required>
+            </div>
+            
+            <div class="form-group">
+                <label>系统名称 *</label>
+                <input type="text" id="systemName" placeholder="请输入系统名称" required>
+            </div>
+            
+            <div class="form-group">
+                <label>等保级别 *</label>
+                <select id="level">
+                    <option value="二级">二级</option>
+                    <option value="三级">三级</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label>所属行业 *</label>
+                <select id="industry">
+                    <option value="政府">政府</option>
+                    <option value="金融">金融</option>
+                    <option value="医疗">医疗</option>
+                    <option value="教育">教育</option>
+                    <option value="其他">其他</option>
+                </select>
+            </div>
+            
+            <button class="btn-primary" onclick="goToStep2()">开始检测</button>
+        </div>
+
+        <!-- 步骤2: 问卷 -->
+        <div id="step2" class="step">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <p class="progress-text">已完成 <span id="progressText">0/43</span></p>
+            
+            <div id="questionContainer"></div>
+            
+            <div class="button-group">
+                <button class="btn-secondary" onclick="goToStep1()">上一步</button>
+                <button class="btn-primary" onclick="goToStep3()">查看结果</button>
+            </div>
+        </div>
+
+        <!-- 步骤3: 结果 -->
+        <div id="step3" class="step">
+            <h1>检测报告</h1>
+            
+            <div class="score-card">
+                <div class="total-score">
+                    <h2>总体合规分数</h2>
+                    <div class="score-number" id="totalScore">0</div>
+                    <p class="score-level" id="scoreLevel"></p>
+                </div>
+            </div>
+            
+            <div class="category-scores" id="categoryScores"></div>
+            
+            <div class="risk-items">
+                <h3>⚠️ 高风险项</h3>
+                <div id="riskList"></div>
+            </div>
+            
+            <div class="button-group">
+                <button class="btn-secondary" onclick="goToStep2()">返回修改</button>
+                <button class="btn-primary" onclick="downloadPDF()">📄 生成报告（打印/保存PDF）</button>
+                <button class="btn-upgrade" onclick="showUpgrade()">获取整改方案（¥999）</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/questions.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/pdf.js"></script>
+</body>
+</html>
